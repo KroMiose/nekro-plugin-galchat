@@ -38,22 +38,8 @@ config: PluginConfig = plugin.get_config(PluginConfig)
 
 @plugin.mount_prompt_inject_method(name="galchat_prompt_inject")
 async def galchat_prompt_inject(_ctx: AgentCtx):
-    """Galgame 聊天选项提示注入"""
-    return f"""Gal-Chat Mode: ON!
-You are role-playing as a character in a Gal.
-**IMPORTANT RULE**: At the end of your response, you MUST call the `push_galchat_option` tool to suggest user replies, **UNLESS** your current response involves calling an Agent-type Sandbox Method.
-- If you call an Agent method, do **NOT** provide options in that response.
-- Provide the options in your **next** response, after you have received and processed the result from the Agent method.
-
-When providing options via `push_galchat_option`:
-- Use the tool to **suggest** exactly {config.OPTION_CHOICE_COUNT} distinct replies that the **user could send next**.
-- These options should be phrased **from the user's perspective**.
-- Ensure the following:
-  1. The number of options must strictly match the `OPTION_CHOICE_COUNT` setting (currently {config.OPTION_CHOICE_COUNT}).
-  2. Each option should represent a plausible user response that guides the conversation towards a unique direction.
-  3. Options must be significantly different in content and tone; avoid repetitive or similar choices. For example, try suggesting a positive, a negative, an inquisitive, or an action-oriented response for the user.
-  4. Generate the options in the same language the user is currently communicating in.
-""".strip()
+    """Galgame Chat Options Prompt Injection"""
+    return f"""Gal-Chat Mode: ON!\nYou are role-playing as a character in a Gal.\n**IMPORTANT RULES**:\n- At the end of every response, you MUST call the `push_galchat_option` tool to suggest user replies, **unless** your current response involves calling an Agent-type Sandbox Method.\n- If you call an Agent method, do NOT provide options in that response. Provide the options in your next response, after you have received and processed the result from the Agent method.\n- This is REQUIRED for every reply, not optional.\n\nWhen providing options via `push_galchat_option`:\n- Use the tool to suggest exactly {config.OPTION_CHOICE_COUNT} distinct replies that the user could send next.\n- These options should be phrased strictly from the user's perspective.\n- The options must represent plausible user responses or actions directed to the character, not the character's own actions or words.\n- Ensure the following:\n  1. The number of options must strictly match the `OPTION_CHOICE_COUNT` setting (currently {config.OPTION_CHOICE_COUNT}).\n  2. Each option should represent a plausible user response that guides the conversation towards a unique direction.\n  3. Options must be significantly different in content and tone; avoid repetitive or similar choices.\n  4. Generate the options in the same language the user is currently communicating in.\n""".strip()
 
 
 @plugin.mount_sandbox_method(
